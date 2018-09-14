@@ -1,6 +1,6 @@
 # 프론트 엔드 (Front-End)
 * 웹
-  * 웹 개요 
+  * [웹 개요](https://github.com/blind180915/frontend/wiki/%EC%9B%B9-%EA%B0%9C%EC%9A%94) 
   * 웹의 동작 (HTTP 프로토콜 이해)
   * browser의 동작
   * 웹 서버
