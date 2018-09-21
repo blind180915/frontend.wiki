@@ -9,8 +9,11 @@
 * CSS
 * JavaScript
 * JQuery
+* TypeScript
 * Angular
 * React
-* JSP
-* Servlet
-* Spring
+* Node.js
+* Back-End
+  * JSP
+  * Servlet
+  * Spring
