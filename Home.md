@@ -7,7 +7,7 @@
   * WAS(Web Application Server)
 * HTML
 * CSS
-* JavaScript
+* [JavaScript](https://github.com/blind180915/frontend/wiki/JavaScript)
 * JQuery
 * TypeScript
 * Angular
