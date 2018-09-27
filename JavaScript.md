@@ -1,6 +1,6 @@
 ## 개요
 
-* [JS 표준 스타일이란?](https://github.com/blind180915/frontend/wiki/_new#js-%ED%91%9C%EC%A4%80-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%9D%B4%EB%9E%80)
+* [JS 표준 스타일이란?](https://github.com/blind180915/frontend/wiki/JavaScript#js-%ED%91%9C%EC%A4%80-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%9D%B4%EB%9E%80)
 * [주목해야 하는 규약](https://github.com/blind180915/frontend/wiki/_new#%EC%A3%BC%EB%AA%A9%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-%EA%B7%9C%EC%95%BD)
 
 
