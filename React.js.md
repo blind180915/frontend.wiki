@@ -1,7 +1,7 @@
 ## 개요
 
 * [React.js 소개](https://github.com/blind180915/frontend/wiki/React.js#reactjs-%EC%86%8C%EA%B0%9C)
-* [React.js 환경설정](https://github.com/blind180915/frontend/wiki/React.js/_edit)
+* [React.js 환경설정](https://github.com/blind180915/frontend/wiki/React.js#reactjs-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)
 * [React.js 컴포넌트](https://github.com/blind180915/frontend/wiki/React.js#reactjs-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
 * [JSX](https://github.com/blind180915/frontend/wiki/React.js#jsx)
 
