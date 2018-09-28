@@ -4,6 +4,7 @@
 * [React.js 환경설정](https://github.com/blind180915/frontend/wiki/React.js#reactjs-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)
 * [React.js 컴포넌트](https://github.com/blind180915/frontend/wiki/React.js#reactjs-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
 * [JSX](https://github.com/blind180915/frontend/wiki/React.js#jsx)
+* [Props]()
 
 ## React.js 소개
 
@@ -158,4 +159,138 @@ class JSX extends Component {
 
 ```javascript
 {/* 주석 */}
+```
+
+## Props
+
+### Props 소개
+
+* 컴포넌트에서 사용할 데이터 중에서 변동되지 않는 데이터( immutable)를 다룰
+때 사용.
+* 부모(parent)컴포넌트에서 자식(child) 컴포넌트로 데이터를 전달 할 때 사용됨.
+
+### Props 사용1
+
+* 부모(parent)에서 자식(child)태그의 속성에 값을 설정하여 전달.
+
+```javascript
+class App extends Component {
+  render() {
+    return (
+      <Person username='홍길동' age="20"/>      
+    );
+  }
+}
+```
+
+* 자식(child)에 서 속성값 얻기. (render() 메서드 안에서 )
+
+```javascript
+class Person extends Component {
+  render() {
+    var username = this.props.username;
+    return (
+      <h1>{username}{this.props.age}</h1>
+    );
+  }
+}
+```
+
+### Props 사용2
+
+* 부모(parent)에서 자식(child)태그의 몸체(body)에 값을 설정하여 전달.
+
+```javascript
+class App extends Component {
+  render() {
+    return (
+      <Person x="홍길동" >
+         Hello
+         <span>World</span>
+      </Person>      
+    );
+  }
+}
+```
+
+* 자식(child)에 서 속성값 얻기. (render() 메서드 안 )
+
+```javascript
+class Person extends Component {
+  render() {
+    const {x} = this.props;
+    var x2 = this.props.x;
+    //body 얻기
+    console.log(this);
+    var body = this.props.children;
+    console.log(body[0]);
+    console.log(body[1].props.children);
+    return (
+      <div>
+      <h1>{x}</h1>
+      <h1>{x2}</h1>
+      {body}
+      </div>
+    );
+  }
+}
+```
+
+### destructuring
+
+```javascript
+class Person extends Component {
+  render() {
+    // var username = this.props.username;
+    // var age = this.props.age;
+    var {username,age} = this.props; //destructuring
+    return (
+      <h1>{username}{age}</h1>
+    );
+  }
+}
+```
+
+### spread
+
+```javascript
+class First extends Component {
+  render() {
+  // const {x,y} = this.props;
+    return (
+      <div>
+        <Second {...this.props} />
+      </div>
+    );
+  }
+}
+```
+
+### 기본Props 속성값지정
+
+* 기본적으로 Props 속성은 필수가 아니다.
+* 기본값을 설정하기 위해서는 컴포넌트 클래스 하단에 삽입한다.
+```javascript
+}//end class
+
+Person.defaultProps={
+   username:'유관순',
+   age:20
+};
+```
+
+
+### Props 의 유효성 검사 ( validate )
+
+* 컴포넌트에서 원하는 Props의 type과 전달된 type 일치 여부 검증. 
+* 추가로 필수(required) Props 설정도 가능.
+```javascript
+Person.propTypes={
+  username:PropTypes.string,
+  age:PropTypes.number,
+  phones:PropTypes.array.isRequired,
+  myFun:PropTypes.func,
+  kkk:PropTypes.object,
+  isMarried:PropTypes.bool
+}
 ```
