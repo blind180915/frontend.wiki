@@ -5,6 +5,9 @@
 * [React.js 컴포넌트](https://github.com/blind180915/frontend/wiki/React.js#reactjs-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
 * [JSX](https://github.com/blind180915/frontend/wiki/React.js#jsx)
 * [Props](https://github.com/blind180915/frontend/wiki/React.js#props)
+* [handling Events]()
+* [ref]()
+* [State]()
 
 ## React.js 소개
 
@@ -292,5 +295,114 @@ Person.propTypes={
   myFun:PropTypes.func,
   kkk:PropTypes.object,
   isMarried:PropTypes.bool
+}
+```
+
+## handling Events
+
+### 이벤트 처리 
+```javascript
+class Person extends Component {
+  render() {
+    return (
+      <div>
+        <button onClick={this.handleEvent}>OK</button>
+        <button onClick={this.handleEvent2}>OK2</button>
+        <a href="http://www.daum.net"
+            onClick={this.handleEvent2}>daum</a>
+        {/* 매개변수 사용이 가능하다 */}
+        <button onClick={(e)=>this.handleEvent3(e,100)}>OK3</button>
+
+      </div>  
+    );
+  }//end render()
+  
+  //이벤트 처리
+  handleEvent(){
+    console.log("handleEvent");
+  }
+  handleEvent2(e){
+    e.preventDefault();
+    console.log("handleEvent2",e);
+  }
+  handleEvent3(x,y){
+    console.log("handleEvent3",x,y);
+  }
+}//end class
+```
+
+## ref
+
+### 참조(ref)
+
+* 사용자 입력을 받는 UI 요소와 상호작용할 때 가장 많이 사용된다.(직접 DOM접근)
+```javascript
+class Person extends Component {
+ constructor(){
+   super();
+   //이벤트 바인딩
+   this.submit = this.submit.bind(this);
+ }
+
+  render() {
+    return (
+      <form onSubmit={this.submit}>
+        아이디<input type="text" ref="userid" /><br/>
+        비밀번호<input type="text" ref="passwd" /><br/>
+        <button>로그인</button>
+      </form>  
+    );
+  }//end render()
+   submit(e){
+      e.preventDefault();
+      console.log("submit", this.refs);
+      const {userid,passwd} = this.refs;
+      console.log(userid.value,passwd.value);
+   }
+}//end class
+```
+
+## State
+
+### State 소개
+
+* 컴포넌트에서 사용할 데이터 중에서 유동적인 데이터(mutable)를 다룰 때 사용.
+
+### State 사용법
+
+* state 의 초기화는 constructor(생성자)에서 this.state={key:value} 형식으로 설정.
+https://reactjs.org/docs/state-and-lifecycle.html
+* state 를 랜더링하기 위해서는 { this.state.key } 사용. 
+* state를 업데이트 할 때는 this.setState() {} 메서드 사용
+  * this.state= 값 형식으로 직접 수정 불가
+**주의할점은 this.setState(){} 메서드를 사용하게 될 메서드를 반드시 bind 시켜 주어야 된다.**
+
+```javascript
+class Person extends Component {
+  constructor(){
+    super();
+    //변경되는 값을 저장하는 변수
+    this.state={
+      num:0
+    }
+
+    //바인딩
+    this.handleEvent = this.handleEvent.bind(this);
+
+  }//end constructor
+  handleEvent(){
+     this.setState({
+        num: this.state.num+1
+     });
+  }//end handleEvent
+
+  render() {
+    return (
+      <div>
+       값: {this.state.num}
+       <button onClick={this.handleEvent}>+</button>
+      </div>  
+    );
+  }
 }
 ```
