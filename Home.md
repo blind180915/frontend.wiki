@@ -11,7 +11,7 @@
 * JQuery
 * TypeScript
 * Angular
-* React.js
+* [React.js](https://github.com/blind180915/frontend/wiki/React.js)
 * Node.js
 * Back-End
   * JSP
