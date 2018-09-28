@@ -11,7 +11,7 @@
 * JQuery
 * TypeScript
 * Angular
-* React
+* React.js
 * Node.js
 * Back-End
   * JSP
